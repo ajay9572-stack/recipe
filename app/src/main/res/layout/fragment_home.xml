@@ -1,78 +1,239 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#F9FAFB"
+    android:orientation="vertical"
     tools:context=".ui.notifications.HomeFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <androidx.cardview.widget.CardView
+    <!-- Top Green Header Bar -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:backgroundTint="#15803D">
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text=" HOME"
-            android:textSize="25dp"
-            android:textColor="@color/white"
-            android:padding="5dp"
-            android:gravity="center"
-            >
-
-        </TextView>
-    </androidx.cardview.widget.CardView>
-    <androidx.cardview.widget.CardView
-        android:id="@+id/image_home"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="70dp"
-        android:layout_marginLeft="20dp"
-        android:layout_marginHorizontal="20dp"
-        app:cardElevation="20dp"
-        app:cardCornerRadius="15dp"
-        app:cardMaxElevation="20dp"
-        app:cardBackgroundColor="#EDE9E9">
+        android:layout_height="56dp"
+        android:background="#15803D"
+        android:gravity="center">
 
         <TextView
-            android:id="@+id/user_home"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawableLeft="@drawable/baseline_person_24"
-            android:padding="10dp"
-            android:text="  user name "
-            android:textSize="20dp"/>
+            android:text="Explore Recipes"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
-
+    <!-- Search Bar Card -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="12dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardCornerRadius="14dp"
+        app:cardElevation="2dp">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp">
 
-            <TextView
-                android:id="@+id/dish_home"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="dish name.."
-                android:layout_marginTop="200dp"
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="Search icon"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="#9CA3AF" />
+
+            <EditText
+                android:id="@+id/search_input"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:layout_marginLeft="10dp"
-                android:textSize="20dp"/>
+                android:background="@null"
+                android:hint="Search recipe or ingredients..."
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:textColor="#1F2937"
+                android:textColorHint="#9CA3AF"
+                android:textSize="15sp" />
 
-            <TextView
-                android:id="@+id/fav_home"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:drawableRight="@drawable/favorite"
-                android:layout_marginTop="190dp"
-                android:layout_marginHorizontal="20dp"
-                android:layout_weight="2"
-                android:textSize="20dp"
-                />
-
+            <ImageButton
+                android:id="@+id/btn_clear_search"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Clear search"
+                android:src="@drawable/baseline_close_24"
+                android:visibility="gone"
+                app:tint="#9CA3AF" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-</FrameLayout>
+    <!-- Horizontal Category / Filter Chips -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="16dp"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chip_group_filters"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_all"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:checked="true"
+                android:text="✓ All"
+                android:textColor="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipCornerRadius="12dp"
+                app:chipIconVisible="false"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_veg"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="🌱 Veg"
+                android:textColor="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipCornerRadius="12dp"
+                app:chipIconVisible="false"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_nonveg"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="🍗 Non-Veg"
+                android:textColor="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipCornerRadius="12dp"
+                app:chipIconVisible="false"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_breakfast"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Breakfast"
+                android:textColor="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipCornerRadius="12dp"
+                app:chipIconVisible="false"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_lunch"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Lunch"
+                android:textColor="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipCornerRadius="12dp"
+                app:chipIconVisible="false"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_dinner"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Dinner"
+                android:textColor="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipCornerRadius="12dp"
+                app:chipIconVisible="false"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_snacks"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Snacks"
+                android:textColor="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipCornerRadius="12dp"
+                app:chipIconVisible="false"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_top_rated"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="⭐ Top Rated"
+                android:textColor="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipCornerRadius="12dp"
+                app:chipIconVisible="false"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_quick"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="⏱ &lt; 30 Mins"
+                android:textColor="#FFFFFF"
+                app:chipBackgroundColor="@color/chip_background_selector"
+                app:chipCornerRadius="12dp"
+                app:chipIconVisible="false"
+                app:chipStrokeWidth="0dp" />
+
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <!-- Main Content Area -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminateTint="#15803D" />
+
+        <TextView
+            android:id="@+id/empty_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="28dp"
+            android:text="No recipes found matching your search.\nTry another keyword or filter!"
+            android:textColor="#9CA3AF"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/dish_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="16dp"
+            tools:listitem="@layout/recycle_home" />
+
+    </FrameLayout>
+</LinearLayout>

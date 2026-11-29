@@ -14,33 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.GOFOOD"
         tools:targetApi="31">
-        <activity
-            android:name=".ui.notifications.HomeDetail"
-            android:exported="false" />
-        <activity
-            android:name=".ui.notifications.HomeScreen"
-            android:exported="false"
-            android:theme="@style/Theme.GOFOOD" />
-        <activity
-            android:name=".home_screen"
-            android:exported="false"
-            android:label="@string/title_activity_home_screen" />
-        <activity
-            android:name=".HomeScreen"
-            android:exported="true"
-            tools:ignore="MissingClass">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-        <activity
-            android:name=".login"
-            android:exported="false" />
-        <activity
-            android:name=".SignUp"
-            android:exported="false" />
         <activity
             android:name=".SplashScreen"
             android:exported="true">
@@ -50,6 +24,27 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".SignUp"
+            android:exported="false" />
+
+        <activity
+            android:name=".login"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.notifications.HomeScreen"
+            android:exported="false"
+            android:theme="@style/Theme.GOFOOD" />
+
+        <activity
+            android:name=".ui.notifications.HomeDetail"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.notifications.CookingStepActivity"
+            android:exported="false" />
 
         <meta-data
             android:name="preloaded_fonts"
